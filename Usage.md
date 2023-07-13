@@ -71,3 +71,45 @@ public static String newMethod() {
     return "lol";
 }
 ```
+### Replacing Log.e(tag, msg)
+- [Log.e Reference](https://developer.android.com/reference/android/util/Log#e(java.lang.String,%20java.lang.String))
+
+Implement a replacement method with a matching signature:
+```
+public static int newMethod(String tag, String msg) {
+    Log.d("ARTful", "I should not execute >:)");
+
+    // Your code goes here!
+
+
+    return 1;
+}
+```
+
+From Java code, declare and call the replace method from the ARTful library:
+```
+// Declare methods in your class
+public native void replaceLogEByObject(Object newObject);
+public native void replaceLogEBySignature(String newClassName, String newMethodName);
+
+// Call by object or signature
+try {
+    replaceLogEByObject(MainActivity.class.getDeclaredMethod("newMethod", String.class, String.class));
+} catch (NoSuchMethodException e) {
+    throw new RuntimeException(e);
+}
+
+// New invocations below will actually trigger newMethod
+Log.e("ARTful", "I'm benign");
+```
+
+
+### Replacing Build.getRadioVersion()
+
+# Printing ArtMethod Offsets
+Dummy classes are included to allow ARTful to print the member variable offsets of the ArtMethod class in Android13. These offsets can change between versions of Android. They are defined inside of [art_method.h](https://cs.android.com/android/platform/superproject/+/android-13.0.0_r1:art/runtime/art_method.h). Print offsets from Java code by calling:
+
+```
+printArtMethodOffsets();
+```
+![logcat_offsets](https://github.com/LaurieWired/ARTful/assets/123765654/79938693-fede-4ed8-82fb-68cdba3df10c)
