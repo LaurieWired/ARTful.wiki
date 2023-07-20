@@ -113,6 +113,8 @@ public static String newMethod() {
     Log.d("ARTful", "I should not execute >:)");
 
     // Your code goes here!
+
+    return "lol";
 }
 ```
 
