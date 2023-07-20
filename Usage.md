@@ -105,6 +105,97 @@ Log.e("ARTful", "I'm benign");
 
 
 ### Replacing Build.getRadioVersion()
+- [Build.getRadioVersion Reference](https://developer.android.com/reference/android/os/Build#getRadioVersion())
+
+Implement a replacement method with a matching signature:
+```
+public static String newMethod() {
+    Log.d("ARTful", "I should not execute >:)");
+
+    // Your code goes here!
+}
+```
+
+From Java code, declare and call the replace method from the ARTful library:
+```
+// Declare methods in your class
+public native void replaceGetRadioVersionByObject(Object newObject);
+public native void replaceGetRadioVersionBySignature(String newClassName, String newMethodName);
+
+// Call by object or signature
+try {
+    replaceGetRadioVersionByObject(MainActivity.class.getDeclaredMethod("newMethod"));
+} catch (NoSuchMethodException e) {
+    throw new RuntimeException(e);
+}
+
+// New invocations below will actually trigger newMethod
+Build.getRadioVersion();
+```
+
+### Replacing Toast.makeText()
+- [Toast.makeText Reference](https://developer.android.com/reference/android/widget/Toast#makeText(android.content.Context,%20java.lang.CharSequence,%20int))
+
+Implement a replacement method with a matching signature:
+```
+public static Toast newMethod(Context context, CharSequence text, int duration) {
+    Log.d("ARTful", "I should not execute >:)");
+
+    // Your code goes here!
+
+
+    return new Toast(context);
+}
+```
+
+From Java code, declare and call the replace method from the ARTful library:
+```
+// Declare methods in your class
+public native void replaceToastMakeTextByObject(Object newObject);
+public native void replaceToastMakeTextBySignature(String newClassName, String newMethodName);
+
+// Call by object or signature
+try {
+    replaceToastMakeTextByObject(MainActivity.class.getDeclaredMethod("newMethod", Context.class, CharSequence.class, int.class));
+} catch (NoSuchMethodException e) {
+    throw new RuntimeException(e);
+}
+
+// New invocations below will actually trigger newMethod
+Toast.makeText(getApplicationContext(), "This will not print", Toast.LENGTH_LONG);
+```
+
+### Replacing Pattern.matches()
+- [Pattern.matches Reference](https://developer.android.com/reference/java/util/regex/Pattern#matches(java.lang.String,%20java.lang.CharSequence))
+
+Implement a replacement method with a matching signature:
+```
+public static boolean newMethod(String regex, CharSequence input) {
+    Log.d("ARTful", "I should not execute >:)");
+
+    // Your code goes here!
+
+
+    return true;
+}
+```
+
+From Java code, declare and call the replace method from the ARTful library:
+```
+// Declare methods in your class
+public native void replacePatternMatchesByObject(Object newObject);
+public native void replacePatternMatchesBySignature(String newClassName, String newMethodName);
+
+// Call by object or signature
+try {
+    replacePatternMatchesByObject(MainActivity.class.getDeclaredMethod("newMethod", String.class, CharSequence.class));
+} catch (NoSuchMethodException e) {
+    throw new RuntimeException(e);
+}
+
+// New invocations below will actually trigger newMethod
+Pattern.matches("MyRegex", "Not actually tested");
+```
 
 # Printing ArtMethod Offsets
 Dummy classes are included to allow ARTful to print the member variable offsets of the ArtMethod class in Android13. These offsets can change between versions of Android. They are defined inside of [art_method.h](https://cs.android.com/android/platform/superproject/+/android-13.0.0_r1:art/runtime/art_method.h). Print offsets from Java code by calling:
