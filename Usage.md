@@ -11,6 +11,11 @@ The following is a list of important notes for using ARTful and understanding su
 - Target methods can be public or private
 - No root required!
 
+# Using the Example ARTful Application
+The "Source" folder of the ARTful repository contains an example Android application. Simply import this project into Android Studio and begin manipulating the Android Runtime!
+
+The source code for the ARTful library is written in native C++ and can be found at [native-lib.cpp](https://github.com/LaurieWired/ARTful/blob/main/Source/app/src/main/cpp/native-lib.cpp) while example use and invocations of the library are inside 
+
 # Using ARTful as a Library
 Add libartful.so to your project and load the library from Java code:
 
