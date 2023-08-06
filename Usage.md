@@ -1,14 +1,15 @@
 # ARTful Overview
 
-ARTful is an open-source tool that allows users to manipulate the Android runtime. It works by hooking ArtMethod objects for two specified methods and swapping their values to entirely overwrite the target. This was written and tested on Android13, but may also work on other versions.
+ARTful is an open-source tool that allows users to manipulate the Android runtime. It works by hooking two specified Android methods "targetArtMethod" and "newArtMethod". ARTful then overwrites the associated method data of "targetArtMethod" with the contents of "new"artMethod" causing the new method to unexpectedly execute instead each time the target is invoked. This tool was written and tested on Android13, but will also work on multiple other versions. 
+
+## Requirements and Capabilities
+The following is a list of important notes for using ARTful and understanding suitable target methods:
 
 - Method signatures must match
 - Methods must be static
 - Replacement of methods occurs within the application context only
 - Target methods can be public or private
 - No root required!
-
-"targetMethod" is the destination method that will be replaced. "newMethod" is the method whose code will actually be executed anytime a call to targetMethod is made after swapping.
 
 # Using ARTful as a Library
 Add libartful.so to your project and load the library from Java code:
