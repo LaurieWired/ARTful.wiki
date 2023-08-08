@@ -7,7 +7,7 @@ The following is a list of important notes for using ARTful and understanding su
 
 - Method signatures must match
 - Methods must be static
-- Replacement of methods occurs within the application context only
+- Replacement of methods occurs only within your own application
 - Target methods can be public or private
 - No root required!
 
@@ -15,7 +15,31 @@ The following is a list of important notes for using ARTful and understanding su
 The "Source" folder of the ARTful repository contains an example Android application. Simply import this project into Android Studio and begin manipulating the Android Runtime! The ARTful library source is written in native C++ and can be found at [native-lib.cpp](https://github.com/LaurieWired/ARTful/blob/main/Source/app/src/main/cpp/native-lib.cpp). Example use and invocations of the library from Java are inside [MainActivity.java](https://github.com/LaurieWired/ARTful/blob/main/Source/app/src/main/java/com/app/artful/MainActivity.java). The default behavior is to swap two methods within the same class, but native declarations of all ARTful native methods are declared inside the MainActivity. See below for details on implementing each method.
 
 # Using ARTful as a Library
-Add libartful.so to your project and load the library from Java code:
+Add the libartful.so library to your Android project:
+1. Create the jniLibs directory inside your project at app\src\main
+2. Select your target instruction set architectures
+3. Add the libartful.so binaries in their architecture folders
+
+The native libartful.so binaries can be found within this repository inside the [Library](https://github.com/LaurieWired/ARTful/tree/main/Library) folder. The structure of your app should then look like this:
+
+```
+project/
+├──src/
+   └── main/
+       ├── AndroidManifest.xml
+       ├── java/
+       └── jniLibs/ 
+           ├── arm64-v8a/                       <-- ARM 64-bit
+           │   └── libartful.so
+           ├── armeabi-v7a/                     <-- ARM 32-bit
+           │   └── libartful.so
+           ├── x86_64                           <-- Intel 64-bit
+           │   └── libartful.so
+           └── x86/                             <-- Intel 32-bit
+               └── libartful.so
+```
+
+Once added, you can now load and use the library from Java code:
 
 ```
 System.loadLibrary("artful");
@@ -25,12 +49,27 @@ Then you can declare any native methods that you would like to use in your Java 
 ```
 public native void replaceAppMethodByObject(Object targetObject, Object newObject);
 public native void replaceAppMethodBySignature(String targetClassName, String targetMethodName, String newClassName, String newMethodName, String methodSignature);
+public native void printArtMethodOffsets();
 public native void replaceGetRadioVersionByObject(Object newObject);
 public native void replaceGetRadioVersionBySignature(String newClassName, String newMethodName);
+public native void replaceLogEByObject(Object newObject);
+public native void replaceLogEBySignature(String newClassName, String newMethodName);
+public native void replaceToastMakeTextByObject(Object newObject);
+public native void replaceToastMakeTextBySignature(String newClassName, String newMethodName);
+public native void replacePatternMatchesByObject(Object newObject);
+public native void replacePatternMatchesBySignature(String newClassName, String newMethodName);
+```
+## Replacing Via Method Signature
+The method signature is used to encode the parameters and return value of a method to uniquely identify it. Simply call the replaceAppMethodBySignature() method from ARTful to select methods to be replaced based on signature. To find a complete reference of how to write method signatures, check out the [JNI Signature Reference](https://docs.oracle.com/javase/8/docs/technotes/guides/jni/spec/types.html#type_signatures).
+
+Example:
+```
+replaceAppMethodBySignature("com/app/artful/MainActivity", "benignMethod", "com/app/artful/MainActivity", "newMethod", "()Ljava/lang/String;");
 ```
 
-## Hooking Via Object
-Passing objects is easier syntactically, but must also catch and handle runtime exceptions.
+## Replacing Via Object
+Passing objects is easier syntactically, but must also catch and handle runtime exceptions. The following code demonstrates how to select the target and replacement methods via object.
+
 Example:
 ```
 try {
@@ -40,26 +79,8 @@ try {
 }
 ```
 
-## Hooking Via Method Signature
-[JNI Signature Reference](https://docs.oracle.com/javase/8/docs/technotes/guides/jni/spec/types.html#type_signatures)
-
-Example:
-```
-replaceAppMethodBySignature("com/app/artful/MainActivity", "benignMethod", "com/app/artful/MainActivity", "newMethod", "()Ljava/lang/String;");
-```
-
 ## Replacing Android Framework Methods
-You can replace any static method located inside the Android Framework with your own method inside of your app. A pre-coded list of multiple Android APIs that ARTful can automatically replace can be found below. If you would like to replace one not already added to ARTful, you could instead call the replaceAppMethodBySignature or replaceAppMethodByObject methods and simply pass in the references to the Android Framework method.
-
-```
-try {
-    replaceGetRadioVersionByObject(MainActivity.class.getDeclaredMethod("newMethod"));
-} catch (NoSuchMethodException e) {
-    throw new RuntimeException(e);
-}
-```
-
-Once the replacement has occurred, every time Build.getRadioVersion() is invoked, the code from newMethod will be run.
+You can replace any static method located inside the Android Framework with your own method inside of your app. A list of multiple Android APIs that ARTful can automatically replace can be found below. If you would like to replace one not already added to ARTful, you could instead call the replaceAppMethodBySignature or replaceAppMethodByObject methods and simply pass in the references to the Android Framework method. Note that depending on the method you choose, you may experience strange behavior in your application if another method is dependent upon the normal behavior. Try to select static library methods that are not used elsewhere since you will be completely overwriting them for your application.
 
 ### Creating a Replacement Method
 If you want to replace any method in the Android Framework, simply write a new static method in your Java code with a matching signature. Then you can call the replace method and your new code will execute. For example, the declaration of the Build.getRadioVersion() method is defined as follows:
@@ -210,3 +231,5 @@ Dummy classes are included to allow ARTful to print the member variable offsets 
 printArtMethodOffsets();
 ```
 ![logcat_offsets](https://github.com/LaurieWired/ARTful/assets/123765654/79938693-fede-4ed8-82fb-68cdba3df10c)
+
+If there are difference in variables between Android versions, you can update the dummy code to include the variables from your target Android version and print the correct offsets.
