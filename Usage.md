@@ -12,9 +12,7 @@ The following is a list of important notes for using ARTful and understanding su
 - No root required!
 
 # Using the Example ARTful Application
-The "Source" folder of the ARTful repository contains an example Android application. Simply import this project into Android Studio and begin manipulating the Android Runtime!
-
-The source code for the ARTful library is written in native C++ and can be found at [native-lib.cpp](https://github.com/LaurieWired/ARTful/blob/main/Source/app/src/main/cpp/native-lib.cpp) while example use and invocations of the library are inside 
+The "Source" folder of the ARTful repository contains an example Android application. Simply import this project into Android Studio and begin manipulating the Android Runtime! The ARTful library source is written in native C++ and can be found at [native-lib.cpp](https://github.com/LaurieWired/ARTful/blob/main/Source/app/src/main/cpp/native-lib.cpp). Example use and invocations of the library from Java are inside [MainActivity.java](https://github.com/LaurieWired/ARTful/blob/main/Source/app/src/main/java/com/app/artful/MainActivity.java). The default behavior is to swap two methods within the same class, but native declarations of all ARTful native methods are declared inside the MainActivity. See below for details on implementing each method.
 
 # Using ARTful as a Library
 Add libartful.so to your project and load the library from Java code:
