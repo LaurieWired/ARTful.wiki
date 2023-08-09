@@ -15,7 +15,20 @@ The following is a list of important notes for using ARTful and understanding su
 The "Source" folder of the ARTful repository contains an example Android application. Simply import this project into Android Studio and begin manipulating the Android Runtime! The ARTful library source is written in native C++ and can be found at [native-lib.cpp](https://github.com/LaurieWired/ARTful/blob/main/Source/app/src/main/cpp/native-lib.cpp). Example use and invocations of the library from Java are inside [MainActivity.java](https://github.com/LaurieWired/ARTful/blob/main/Source/app/src/main/java/com/app/artful/MainActivity.java). The default behavior is to swap two methods within the same class, but native declarations of all ARTful native methods are declared inside the MainActivity. See below for details on implementing each method.
 
 # Using ARTful as a Library
-Add the libartful.so library to your Android project:
+## Importing the Library by Importing the AAR (Option 1)
+Add the [ARTful.aar](https://github.com/LaurieWired/ARTful/blob/main/Library/ARTful.aar) file to your app\libs folder in your Android project:
+
+![aar_pic](https://github.com/LaurieWired/ARTful/assets/123765654/fb7889e9-45f4-4b7a-86e2-fe7b4088a7ef)
+
+Then add ARTful inside the "dependencies" section of your build.gradle.
+```
+implementation files('libs/ARTful.aar')
+```
+
+## Importing the Library by Adding the SO Binaries (Option 2)
+If you already followed the steps for importing in the previous option, skip this section. It is much easier to import the AAR file described above, but you could also import the shared object binaries directly using the below steps.
+
+Add the libartful.so binaries to your Android project:
 1. Create the jniLibs directory inside your project at app\src\main
 2. Select your target instruction set architectures
 3. Add the libartful.so binaries in their architecture folders
@@ -49,13 +62,17 @@ sourceSets {
 }
 ```
 
-Once added, you can now load and use the library from Java code:
+Then create your own [ArtfulLibraryHelper.java](https://github.com/LaurieWired/ARTful/blob/main/Source/app/src/main/java/com/app/artful/ArtfulLibraryHelper.java) class. 
+
+## Calling the Imported Library
+Once you have imported the library into the project, you can now load and call it from your desired Java class:
 
 ```
 System.loadLibrary("artful");
+ArtfulLibraryHelper.registerNativeMethodsForClass(MainActivity.class) // Replace MainActivity with desired class
 ```
 
-Then you can declare any native methods that you would like to use in your Java application. The full list of native methods can be found below.
+Finally, declare any native methods that you would like to use in your Java application. The full list of native method options can be found below.
 ```
 public native void replaceAppMethodByObject(Object targetObject, Object newObject);
 public native void replaceAppMethodBySignature(String targetClassName, String targetMethodName, String newClassName, String newMethodName, String methodSignature);
@@ -69,6 +86,10 @@ public native void replaceToastMakeTextBySignature(String newClassName, String n
 public native void replacePatternMatchesByObject(Object newObject);
 public native void replacePatternMatchesBySignature(String newClassName, String newMethodName);
 ```
+
+# ARTful Method Reference
+The following contains a full list of how to use all ARTful methods once you have imported and declared the library inside of your project.
+
 ## Replacing Via Method Signature
 The method signature is used to encode the parameters and return value of a method to uniquely identify it. Simply call the replaceAppMethodBySignature() method from ARTful to select methods to be replaced based on signature. To find a complete reference of how to write method signatures, check out the [JNI Signature Reference](https://docs.oracle.com/javase/8/docs/technotes/guides/jni/spec/types.html#type_signatures).
 
