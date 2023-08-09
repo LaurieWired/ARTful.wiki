@@ -39,6 +39,16 @@ project/
                └── libartful.so
 ```
 
+Next, add the "jniLibs" folder to your build.gradle:
+
+```
+sourceSets {
+    main {
+        jniLibs.srcDirs = ['src/main/jniLibs']
+    }
+}
+```
+
 Once added, you can now load and use the library from Java code:
 
 ```
