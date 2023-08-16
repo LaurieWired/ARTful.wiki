@@ -18,7 +18,7 @@ The "Source" folder of the ARTful repository contains an example Android applica
 ## Importing the Library by Importing the AAR (Option 1)
 Add the [ARTful.aar](https://github.com/LaurieWired/ARTful/blob/main/Library/ARTful.aar) file to your app\libs folder in your Android project:
 
-![aar_pic](https://github.com/LaurieWired/ARTful/assets/123765654/fb7889e9-45f4-4b7a-86e2-fe7b4088a7ef)
+![aar_pic](https://github.com/LaurieWired/ARTful/assets/123765654/d80da2f8-c6d5-452c-a4cc-17620af9b709)
 
 Then add ARTful inside the "dependencies" section of your build.gradle.
 ```
