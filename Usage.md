@@ -261,6 +261,7 @@ Dummy classes are included to allow ARTful to print the member variable offsets 
 ```
 printArtMethodOffsets();
 ```
-![logcat_offsets](https://github.com/LaurieWired/ARTful/assets/123765654/79938693-fede-4ed8-82fb-68cdba3df10c)
+
+![logcat_offsets](https://github.com/LaurieWired/ARTful/assets/123765654/01cac740-f2ca-429a-9ffa-507d06d8aa4d)
 
 If there are difference in variables between Android versions, you can update the dummy code to include the variables from your target Android version and print the correct offsets.
